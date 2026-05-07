@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Mayeli · Mi lugar favorito</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Música ambiental suave (se activa con interacción) -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="https://cdn.pixabay.com/download/audio/2022/02/02/audio_bb61ff1f6b.mp3?filename=romantic-piano-129387.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Canvas para estrellas animadas -->
+    <canvas id="starCanvas"></canvas>
+
+    <!-- Contenedor de corazones flotantes -->
+    <div id="floatingHearts"></div>
+
+    <!-- Contenido principal -->
+    <main class="container">
+        <!-- Sección Hero principal -->
+        <section class="hero" id="hero">
+            <div class="hero-content">
+                <div class="neon-title">
+                    <span class="greeting-line">Para ti,</span>
+                    <h1 class="glow-name">Mayeli</h1>
+                    <div class="subtitle neon-text">✨ mi niña hermosa <3 ✨</div>
+                </div>
+                
+                <div class="message-box glass">
+                    <p class="animated-text">"En un mundo lleno de personas…</p>
+                    <p class="animated-text delay-1"><strong>tú eres la unica que quiero en mi vida."</strong></p>
+                </div>
+
+                <div class="counter-neon">
+                    <div class="counter-glass">
+                        <span class="counter-number" id="daysCount">68</span>
+                        <span class="counter-label">días contigo</span>
+                        <div class="counter-glow"></div>
+                    </div>
+                </div>
+
+                <div class="scroll-hint">
+                    <span>Desliza hacia abajo</span>
+                    <i class="fas fa-chevron-down"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de Recuerdos / Timeline -->
+        <section class="memories" id="memories">
+            <h2 class="section-title neon-border">🌙 Nuestros momentos 🌙</h2>
+            <div class="timeline-modern">
+                <div class="memory-card glass" data-delay="0">
+                    <div class="memory-icon"><i class="fas fa-star"></i></div>
+                    <div class="memory-date">Día 1</div>
+                    <h3>Nuestra fecha</h3>
+                    <p>Donde dije que seras mia y solo mia, enana te amo.</p>
+                </div>
+                <div class="memory-card glass" data-delay="1">
+                    <div class="memory-icon"><i class="fas fa-moon"></i></div>
+                    <div class="memory-date">Día 15</div>
+                    <h3>Donde ya lo nuestro era mas fuerte</h3>
+                    <p>Pasamos tanto que a pesar de todo tu y yo decidimos seguir juntos, bueno mas yo, porque yo te enamore jsjsjs.</p>
+                </div>
+                <div class="memory-card glass" data-delay="2">
+                    <div class="memory-icon"><i class="fas fa-heart"></i></div>
+                    <div class="memory-date">Día 32</div>
+                    <h3>Nuestro segundo mes</h3>
+                    <p>Donde nos hicimos dinamicos jsjsjsj, bueno porque te hice berrinche seguido mi amor.</p>
+                </div>
+                <div class="memory-card glass" data-delay="3">
+                    <div class="memory-icon"><i class="fas fa-infinity"></i></div>
+                    <div class="memory-date">Hoy · Día 68</div>
+                    <h3>Ya 2 mese y 7 dias amor</h3>
+                    <p>Cada dia que pasa siento que me voy enamorando mas y mas de ti mi amor, piojosin 🥺.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Carrusel de imágenes y video -->
+        <section class="gallery">
+            <h2 class="section-title neon-border">📸 Capturas de los momentos bueno mas importantes que tome mi amor 📸</h2>
+            
+            <!-- Carrusel infinito - 4 imágenes visibles -->
+            <div class="carousel-container glass">
+                <div class="carousel-wrapper">
+                    <div class="carousel-viewport">
+                        <div class="carousel-track-infinite" id="carouselTrackInfinite">
+                            <!-- Las imágenes se generarán dinámicamente con JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-play-btn" id="playPauseBtn">
+                        <i class="fas fa-pause" id="playPauseIcon"></i>
+                    </button>
+                    <div class="carousel-progress">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                </div>
+                <div class="carousel-status" id="carouselStatus">
+                    Mostrando <span id="currentRange">1-4</span> de <span id="totalImagesCount">20</span> imágenes
+                </div>
+            </div>
+
+            <!-- Reproductor de video -->
+            <div class="video-container glass">
+                <h3 class="video-title">🎮 Nuestro momento especial 🎮</h3>
+                <div class="video-wrapper">
+                    <video id="romanticVideo" controls poster="video-preview.jpg">
+                        <source src="video.mp4" type="video/mp4">
+                        Tu navegador no soporta el elemento de video.
+                    </video>
+                </div>
+                <p class="video-caption">Cada partida a tu lado es mi victoria favorita 💕</p>
+            </div>
+        </section>
+
+        <!-- Frases románticas cambiantes -->
+        <div class="romantic-slider glass">
+            <div class="slider-container">
+                <div class="slide active">"Eres la razón por la que creo en el destino, llegaste ami vida y te hice quedar ajajaja"</div>
+                <div class="slide">"Antes de ti, mis dias eran tan triste y tenia que forzar una sonrisa, pero contigo todo es diferente."</div>
+                <div class="slide">"Nuestras llamadas que tenemos es cosas de locos, me encanta...."</div>
+            </div>
+        </div>
+
+        <!-- Sección final de agradecimiento -->
+        <div class="thankyou-section">
+            <button id="thankYouButton" class="neon-button">
+                <span class="btn-text">Gracias por seguir conmigo después de 68 días</span>
+                <span class="btn-glow"></span>
+            </button>
+            <p class="small-note">y por cada día que vendrá 🌹</p>
+        </div>
+
+        <footer class="romantic-footer">
+            <p>Hecho con <i class="fas fa-heart"></i> para Mayeli — De parte de su niño chiquitito Mateo</p>
+        </footer>
+    </main>
+    <!-- Reproductor de música flotante - Siempre visible -->
+    <div class="music-player-floating" id="musicPlayer">
+        <div class="music-player-content">
+            <div class="music-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="music-info">
+                <div class="music-title" id="currentSongTitle">Nuestra Canción</div>
+                <div class="music-artist" id="currentSongArtist">Para Mayeli ❤️</div>
+            </div>
+            <div class="music-controls">
+                <button id="playPauseMusicBtn" class="music-control-btn">
+                    <i class="fas fa-pause" id="musicPlayPauseIcon"></i>
+                </button>
+                <button id="toggleVisibilityBtn" class="music-control-btn">
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+            </div>
+        </div>
+        <div class="music-progress-container">
+            <div class="music-progress-bar" id="musicProgressBar">
+                <div class="music-progress-fill" id="musicProgressFill"></div>
+            </div>
+            <div class="music-time">
+                <span id="currentTime">0:00</span> / <span id="totalTime">0:00</span>
+            </div>
+        </div>
+        <div class="volume-control">
+            <i class="fas fa-volume-up"></i>
+            <input type="range" id="volumeSlider" min="0" max="100" value="40">
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
